@@ -3,13 +3,32 @@
 **Дата сборки:** 26.12.2026  
 **Основа:** Debian 13 (trixie) + KDE Plasma  
 **Загрузка:** BIOS (syslinux) и UEFI (GRUB)  
-**Файл:** `gsbtzos-latest.iso`, 2.9 GiB (3 091 660 800 байт)
+**Файл:** `gsbtzos-1.0-amd64.iso`, 2.9 ГиБ (3 091 660 800 байт)  
+**Релиз:** https://github.com/fnafmare/GSBTZ_OS/releases/tag/v1.0
 
 ## Контрольные суммы
 
 ```text
 MD5     c3ab524391e57d6b67e6a1b041419bc5
 SHA256  80dd5bf7ad3e935e70b69e1d185fe77727c863f310406d38e16cfbaad09e20a3
+```
+
+## Файлы релиза
+
+ISO весит 2.9 ГиБ, поэтому GitHub не принимает его одним ассетом (лимит 2 ГиБ
+на файл). В релизе `v1.0` образ разбит на две части:
+
+| Файл | Размер | SHA256 |
+|------|--------|--------|
+| `gsbtzos-1.0-amd64.iso.part-01` | 1 992 294 400 байт | `73edeacf3cd1b97a89589862a45acc65997746d06b097a668f87929a330956ef` |
+| `gsbtzos-1.0-amd64.iso.part-02` | 1 099 366 400 байт | `4fbb60be652b80e498f05f2548291061cd727c7e80b61bafa2adf57d0c6e6698` |
+| `SHA256SUMS.txt`, `MD5SUMS.txt` | — | контрольные суммы ISO и частей |
+
+Сборка ISO из частей:
+
+```bash
+cat gsbtzos-1.0-amd64.iso.part-01 gsbtzos-1.0-amd64.iso.part-02 > gsbtzos-1.0-amd64.iso
+sha256sum -c SHA256SUMS.txt --ignore-missing
 ```
 
 ## Что внутри
@@ -51,5 +70,5 @@ SHA256  80dd5bf7ad3e935e70b69e1d185fe77727c863f310406d38e16cfbaad09e20a3
 - Метка тома: `GSBTZOS`.
 
 > [!NOTE]
-> ISO весит больше 2 ГиБ и не коммитится в git (см. `.gitignore`). Прикладывайте
-> его к GitHub Releases как отдельный ассет.
+> ISO не коммитится в git (см. `.gitignore`). Готовый образ опубликован в
+> GitHub Releases с тегом `v1.0` двумя частями; инструкция по сборке — выше.
