@@ -1,0 +1,30 @@
+# Сгенерированные live-build артефакты
+/gsbtzos-iso/.build/
+/gsbtzos-iso/auto/
+/gsbtzos-iso/binary/
+/gsbtzos-iso/binary.*
+/gsbtzos-iso/cache/
+/gsbtzos-iso/chroot/
+/gsbtzos-iso/chroot.*
+/gsbtzos-iso/local/
+/gsbtzos-iso/.lock
+/gsbtzos-iso/live-image-*
+
+# Результаты сборки и временные файлы
+/out/
+/logs/
+/theme-build/
+*.iso
+*.img
+*.qcow2
+*.fd
+*.log
+# В теме иконок Memphis98 есть файлы-иконки с расширением .log
+!/gsbtzos-iso/config/**/*.log
+
+# Python / редакторы
+__pycache__/
+*.pyc
+.venv/
+.DS_Store
+*.swp

@@ -1,0 +1,142 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kcfg xmlns="http://www.kde.org/standards/kcfg/1.0"
+      xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:schemaLocation="http://www.kde.org/standards/kcfg/1.0
+      http://www.kde.org/standards/kcfg/1.0/kcfg.xsd" >
+  <kcfgfile name=""/>
+
+  <group name="General">
+    <entry name="hiddenDevices" type="String">
+      <default></default>
+    </entry>
+    <entry name="debugMode" type="Bool">
+      <default>false</default>
+    </entry>
+  </group>
+
+  <!-- Appearance -->
+  <group name="Appearance">
+    <entry name="fontFamily" type="String">
+      <label>Font family</label>
+      <default></default>
+    </entry>
+
+    <entry name="fontBold" type="Bool">
+      <label>Bold font</label>
+      <default>false</default>
+    </entry>
+    <entry name="fontWeight" type="Int">
+      <label>Bold weight</label>
+      <default>700</default>
+    </entry>
+
+    <entry name="fontItalic" type="Bool">
+      <label>Italic font</label>
+      <default>false</default>
+    </entry>
+
+    <entry name="useCustomFontSize" type="Bool">
+      <default>false</default>
+    </entry>
+    <entry name="customFontSize" type="Int">
+      <default>12</default>
+    </entry>
+
+    <entry name="useCustomIconSize" type="Bool">
+      <default>false</default>
+    </entry>
+    <entry name="customIconSize" type="Int">
+      <default>22</default>
+    </entry>
+    <entry name="useCustomTraySpacing" type="Bool">
+      <default>false</default>
+    </entry>
+    <entry name="customTraySpacing" type="Int">
+      <default>4</default>
+    </entry>
+
+    <!-- Colors -->
+    <entry name="useCustomDefaultColor" type="Bool">
+      <label>Custom default battery color</label>
+      <default>false</default>
+    </entry>
+    <entry name="customDefaultColor" type="Color">
+      <label>Default battery color</label>
+      <default>#FFFFFF</default>
+    </entry>
+
+    <entry name="useChargingColor" type="Bool">
+      <default>false</default>
+    </entry>
+    <entry name="chargingColor" type="Color">
+      <default>#2196F3</default>
+    </entry>
+    <entry name="showTrayChargingIndicator" type="Bool">
+      <default>true</default>
+    </entry>
+
+
+    <entry name="useZoneOneColor" type="Bool">
+      <label>Zone 1 enabled</label>
+      <default>false</default>
+    </entry>
+    <entry name="zoneOneColor" type="Color">
+      <label>Zone 1 color</label>
+      <default>#DFC04C</default>
+    </entry>
+    <entry name="zoneOneThreshold" type="Int">
+      <label>Zone 1 threshold</label>
+      <default>40</default>
+    </entry>
+
+    <entry name="useZoneTwoColor" type="Bool">
+      <label>Zone 2 enabled</label>
+      <default>false</default>
+    </entry>
+    <entry name="zoneTwoColor" type="Color">
+      <label>Zone 2 color</label>
+      <default>#EE665A</default>
+    </entry>
+    <entry name="zoneTwoThreshold" type="Int">
+      <label>Zone 2 threshold</label>
+      <default>20</default>
+    </entry>
+  </group>
+
+  <!-- Integrations -->
+  <group name="OpenLinkHub">
+    <entry name="enableOpenLinkHubIntegration" type="Bool">
+      <default>true</default>
+    </entry>
+    <entry name="openLinkHubApiPort" type="Int">
+      <default>27003</default>
+    </entry>
+  </group>
+
+  <group name="OpenRazer">
+    <entry name="enableOpenRazerIntegration" type="Bool">
+      <default>true</default>
+    </entry>
+    <entry name="openRazerPollingTime" type="Int">
+      <default>5</default>
+    </entry>
+  </group>
+
+  <group name="KDEConnect">
+    <entry name="enableKDEConnectIntegration" type="Bool">
+      <default>true</default>
+    </entry>
+    <entry name="kdeConnectPollingTime" type="Int">
+      <default>5</default>
+    </entry>
+  </group>
+
+  <group name="HID">
+    <entry name="enableHIDIntegration" type="Bool">
+      <default>true</default>
+    </entry>
+    <entry name="hidPollingTime" type="Int">
+      <default>5</default>
+    </entry>
+  </group>
+</kcfg>

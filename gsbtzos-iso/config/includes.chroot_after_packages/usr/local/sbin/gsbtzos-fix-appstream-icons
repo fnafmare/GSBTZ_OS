@@ -1,0 +1,11 @@
+#!/bin/bash
+src=/usr/share/gsbtzos/swcatalog-icons
+dst=/var/lib/swcatalog/icons/debian-trixie-main
+[ -d "$dst" ] || exit 0
+for s in 48x48 64x64 128x128; do
+  for f in debian-logo.png reportbug-gtk_debian-swirl.png \
+           gpsman_emblem-debian.png xawtv_emblem-debian.png; do
+    [ -f "$src/$s/$f" ] && cp -f "$src/$s/$f" "$dst/$s/$f"
+  done
+done
+exit 0

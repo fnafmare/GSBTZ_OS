@@ -34,6 +34,15 @@
 | **KDE Plasma** | С тайлингом. Окна сами решают, где им жить | Окна против |
 | **GSBTZ Browser Experience** | Firefox сразу открывает самый важный сайт в интернете | gsbtz.site |
 
+## Приложения KDE
+
+В системе предустановлен набор приложений KDE Gear:
+
+- **Файлы и система:** Dolphin, Konsole, Kate, KWrite, KFind, KHelpCenter, Info Center, Spectacle, KDE Connect, KWalletManager, Partition Manager, Filelight, Print Manager.
+- **Документы и графика:** Okular, Gwenview, Ark, KCalc, KolourPaint, KColorChooser, KCharSelect, KRuler, Skanlite, Krita.
+- **Медиа и сеть:** Dragon Player, Elisa, KTorrent, KGet, KRDC, KRfb, Kdenlive.
+- **Мелочи:** KTeaTime, KTimer, KClock, KWeather, Keysmith.
+
 ## Системные требования
 
 | | Минимальные | Рекомендуемые |
@@ -55,6 +64,34 @@
 4. Внимательно прочитайте вопрос установщика. Затем прочитайте ещё раз.
 5. Дождитесь окончания установки (от 10 минут до феодализма).
 6. Поздравляем! Возможно.
+
+## Сборка из исходников
+
+В репозитории лежит всё для пересборки ISO: конфигурация `live-build`, тема
+оформления, брендинг загрузчика, скрипты и проверки.
+
+| Путь | Назначение |
+|---|---|
+| `gsbtzos-iso/config/` | Конфигурация `live-build`: пакеты, хуки, include-файлы, брендинг |
+| `scripts/20-apply-theme.sh` | Тема KDE, иконки, курсоры, обои, Pictures/Music, Firefox |
+| `scripts/21-branding-extra.sh` | Векторные логотипы, splash-экраны, GRUB/syslinux, хуки |
+| `scripts/build.sh` | Пересборка ISO в контейнере `gsbtzos-builder` |
+| `scripts/verify.sh` | Проверка брендирования и содержимого squashfs |
+| `docs/BUILDING.md` | Подробная инструкция по сборке |
+| `assets/` | Логотипы, баннер и материалы для страницы GitHub |
+
+Кратко:
+
+```bash
+bash scripts/20-apply-theme.sh
+bash scripts/21-branding-extra.sh
+docker exec gsbtzos-builder bash /build/scripts/build.sh
+docker exec gsbtzos-builder bash /build/scripts/verify.sh
+```
+
+Готовый ISO собирается в `gsbtzos-iso/` и публикуется в
+[разделе релизов](../../releases). Тяжёлые артефакты сборки (`chroot/`,
+`binary/`, `cache/`, `out/`, `logs/`) в git не попадают — см. `.gitignore`.
 
 ## Сравнение с конкурентами
 

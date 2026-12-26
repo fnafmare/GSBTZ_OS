@@ -1,0 +1,25 @@
+#!/bin/bash
+set -e
+F=/usr/share/applications/calamares-install-debian.desktop
+cat > "$F" <<'DESKTOP'
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=НЕ УСТАНАВЛИВАЙТЕ ЭТО ГОВНО!
+Name[ru]=НЕ УСТАНАВЛИВАЙТЕ ЭТО ГОВНО!
+Name[en]=DO NOT INSTALL THIS SHIT!
+GenericName=Ломатель компьютера
+GenericName[ru]=Ломатель компьютера
+GenericName[en]=Computer breaker
+Comment=ОНО СЛОМАЕТ ВАМ КОМПУТЕР. Но если хотите — выберите хотя бы, куда ставить. / IT WILL BREAK YOUR COMPUTER. If you still want to — at least choose where to put it.
+Comment[ru]=ОНО СЛОМАЕТ ВАМ КОМПУТЕР. Но если хотите — выберите хотя бы, куда ставить.
+Comment[en]=IT WILL BREAK YOUR COMPUTER. But if you still want to — at least choose where to put it.
+Exec=calamares-install-debian
+Keywords=calamares;install;gsbtzos;debian;
+Icon=install-debian
+Terminal=false
+Categories=Qt;System;
+StartupWMClass=calamares
+StartupNotify=True
+DESKTOP
+chmod 644 "$F"

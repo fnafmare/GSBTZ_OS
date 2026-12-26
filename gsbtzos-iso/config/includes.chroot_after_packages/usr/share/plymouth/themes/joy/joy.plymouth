@@ -1,0 +1,8 @@
+[Plymouth Theme]
+Name=gsbtzos 1.0
+Description=gsbtzos 1.0 boot splash
+ModuleName=script
+
+[script]
+ImageDir=/usr/share/plymouth/themes/joy
+ScriptFile=/usr/share/plymouth/themes/joy/joy.script

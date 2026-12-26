@@ -1,0 +1,128 @@
+#!/bin/bash
+set -e
+
+# Brand the installed fetch tools after the packages are installed.
+[ -f /usr/bin/neowofetch ] || { echo "neowofetch is not installed" >&2; exit 1; }
+[ -f /usr/bin/screenfetch ] || { echo "screenfetch is not installed" >&2; exit 1; }
+
+python3 - <<'PY'
+from pathlib import Path
+
+BANNER = [
+    " ██████╗ ███████╗██████╗ ████████╗███████╗",
+    "██╔════╝ ██╔════╝██╔══██╗╚══██╔══╝╚══███╔╝",
+    "██║  ███╗███████╗██████╔╝   ██║     ███╔╝ ",
+    "██║   ██║╚════██║██╔══██╗   ██║    ███╔╝  ",
+    "╚██████╔╝███████║██████╔╝   ██║   ███████╗",
+    " ╚═════╝ ╚══════╝╚═════╝    ╚═╝   ╚══════╝",
+]
+BANNER = [line.ljust(42) for line in BANNER]
+
+# --- neowofetch ---
+p = Path("/usr/bin/neowofetch")
+s = p.read_text()
+if "grep -q '^ID=gsbtzos' /etc/os-release" not in s:
+    old = """        Linux|BSD|MINIX)
+            if [[ -f /bedrock/etc/bedrock-release && -z $BEDROCK_RESTRICT ]]; then"""
+    new = """        Linux|BSD|MINIX)
+            if [[ -f /etc/os-release ]] && grep -q '^ID=gsbtzos' /etc/os-release; then
+                . /etc/os-release
+                case $distro_shorthand in
+                    on|tiny) distro="GSBTZ OS" ;;
+                    *)       distro="GSBTZ OS ${VERSION_ID:-1.0}" ;;
+                esac
+                if [[ ${ascii_distro:-auto} == auto ]]; then
+                    ascii_distro="GSBTZ OS"
+                    ascii_len=42
+                    ascii_lines=6
+                fi
+            elif [[ -f /bedrock/etc/bedrock-release && -z $BEDROCK_RESTRICT ]]; then"""
+    assert s.count(old) == 1, "neowofetch get_distro anchor not found"
+    s = s.replace(old, new, 1)
+
+if '        "GSBTZ OS"|"GSBTZ"|"gsbtzos"|"gsbtzos 1.0")' not in s:
+    anchor = """get_distro_ascii() {
+    # This function gets the distro ascii art and colors.
+    #
+    # $ascii_distro is the same as $distro.
+    case $(trim "$ascii_distro") in
+"""
+    assert s.count(anchor) == 1, "neowofetch get_distro_ascii anchor not found"
+    ascii_lines = "\n".join("${c1}" + line for line in BANNER)
+    block = """        "GSBTZ OS"|"GSBTZ"|"gsbtzos"|"gsbtzos 1.0")
+            set_colors 6 7 2
+            ascii_len=42
+            ascii_lines=6
+            read -rd '' ascii_data <<'GSBTZEOF'
+""" + ascii_lines + """
+GSBTZEOF
+        ;;
+
+"""
+    assert "GSBTZEOF" not in s
+    s = s.replace(anchor, anchor + block, 1)
+p.write_text(s)
+
+# --- screenfetch ---
+p = Path("/usr/bin/screenfetch")
+s = p.read_text()
+if "# gsbtzos branding" not in s:
+    anchor = 'while getopts ":hsu:evVEnLNtlS:A:D:o:c:d:pa:w:C:" flags; do'
+    assert s.count(anchor) == 1, "screenfetch getopts anchor not found"
+    pre = """# gsbtzos branding
+if [[ -f /etc/os-release ]] && grep -q '^ID=gsbtzos' /etc/os-release; then
+\tdistro="GSBTZ OS"
+\tdistro_release="1.0"
+fi
+
+
+"""
+    s = s.replace(anchor, pre + anchor, 1)
+
+old = 'case $distro in\n\t\taldos) distro="ALDOS";;'
+if old in s:
+    s = s.replace(
+        old,
+        'case $distro in\n\t\tgsbtz*os|gsbtzos) distro="GSBTZ OS" ;;\n\t\taldos) distro="ALDOS";;',
+        1,
+    )
+
+old = "\t\t'Debian'|'Ubuntu'|'Mint'"
+if old in s:
+    s = s.replace(old, "\t\t'Debian'|'GSBTZ OS'|'Ubuntu'|'Mint'", 1)
+
+old = '"OS Elbrus"|"EndeavourOS")'
+if old in s:
+    s = s.replace(old, '"OS Elbrus"|"EndeavourOS"|"GSBTZ OS")', 1)
+
+if '\t\t"GSBTZ OS"|"GSBTZ"|"gsbtzos")\n' not in s:
+    anchor = """\tcase ${myascii} in
+\t\t"custom")
+\t\t\tsource "$art"
+\t\t;;
+
+"""
+    assert s.count(anchor) == 1, "screenfetch asciiText anchor not found"
+    entry_lines = ['\t\t\t"${c1}' + line + '  %s"' for line in BANNER]
+    case_block = """\t\t"GSBTZ OS"|"GSBTZ"|"gsbtzos")
+\t\t\tif [[ "$no_color" != "1" ]]; then
+\t\t\t\tc1=$(getColor 'light cyan') # Light cyan
+\t\t\t\tc2=$(getColor 'white') # White
+\t\t\tfi
+\t\t\tif [ -n "${my_lcolor}" ]; then c1="${my_lcolor}"; c2="${my_lcolor}"; fi
+\t\t\tstartline="0"
+\t\t\tlogowidth="44"
+\t\t\tfulloutput=(
+""" + "\n".join(entry_lines) + """
+\t\t\t)
+\t\t;;
+
+"""
+    s = s.replace(anchor, anchor + case_block, 1)
+p.write_text(s)
+PY
+
+ln -sf neowofetch /usr/bin/neofetch
+if [ -f /usr/share/man/man1/neowofetch.1.gz ]; then
+  ln -sf neowofetch.1.gz /usr/share/man/man1/neofetch.1.gz
+fi

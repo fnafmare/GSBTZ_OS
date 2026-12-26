@@ -1,0 +1,425 @@
+# Translation of batterywatch in polish
+# Copyright (C) 2026
+# This file is distributed under the same license as the batterywatch package.
+# AzraelBunn, 2026.
+msgid ""
+msgstr ""
+"Project-Id-Version: batterywatch\n"
+"Report-Msgid-Bugs-To: https://github.com/itayavra/batterywatch\n"
+"POT-Creation-Date: 2026-05-25 12:19+0200\n"
+"PO-Revision-Date: 2026-01-03 16:20+0100\n"
+"Last-Translator: AzraelBunn\n"
+"Language-Team: \n"
+"Language: pl\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../metadata.desktop
+msgid "BatteryWatch"
+msgstr "BatteryWatch"
+
+#: ../contents/config/config.qml
+msgid "Appearance"
+msgstr "Wygląd"
+
+#: ../contents/config/config.qml
+msgid "Integrations"
+msgstr "Integracje"
+
+#: ../contents/config/config.qml
+msgid "Advanced settings"
+msgstr "Ustawienia zaawansowane"
+
+#: ../contents/ui/config/AdvancedSettings.qml
+msgid "Toggle Debug mode"
+msgstr "Przełącz tryb debugowania"
+
+#: ../contents/ui/config/Appearance.qml
+msgid "System Default (%1)"
+msgstr "Domyślny systemu (%1)"
+
+#: ../contents/ui/config/Appearance.qml
+msgid "Tray Settings"
+msgstr "Ustawienia zasobnika"
+
+#: ../contents/ui/config/Appearance.qml
+msgid "Font family:"
+msgstr "Rodzina czcionek:"
+
+#: ../contents/ui/config/Appearance.qml
+msgid "Change the font family used for system tray text."
+msgstr "Zmień czcionkę używaną w tekście zasobnika systemowego."
+
+#: ../contents/ui/config/Appearance.qml
+msgid "Style"
+msgstr "Styl"
+
+#: ../contents/ui/config/Appearance.qml
+msgid "Bold"
+msgstr "Pogrubiony"
+
+#: ../contents/ui/config/Appearance.qml
+msgid ""
+"Make the tray text bold.\n"
+"Adjust weight between 100 and 1000."
+msgstr ""
+"Pogrubia tekst zasobnika.\n"
+"Waga regulowana w zakresie 100–1000."
+
+#: ../contents/ui/config/Appearance.qml
+msgid "Italic"
+msgstr "Kursywa"
+
+#: ../contents/ui/config/Appearance.qml
+msgid "Make the tray text italic."
+msgstr "Pochyla tekst zasobnika."
+
+#: ../contents/ui/config/Appearance.qml
+msgid "Sizes"
+msgstr "Rozmiary"
+
+#: ../contents/ui/config/Appearance.qml
+msgid "Font"
+msgstr "Czcionka"
+
+#: ../contents/ui/config/Appearance.qml
+msgid "Adjust the size of tray text (in pixels)."
+msgstr "Dostosuj rozmiar tekstu zasobnika (w pikselach)."
+
+#: ../contents/ui/config/Appearance.qml
+msgid "Icon"
+msgstr "Ikona"
+
+#: ../contents/ui/config/Appearance.qml
+msgid "Adjust the size of tray icons (in pixels)."
+msgstr "Dostosuj rozmiar ikon zasobnika (w pikselach)."
+
+#: ../contents/ui/config/Appearance.qml
+msgid "Spacing"
+msgstr "Odstęp"
+
+#: ../contents/ui/config/Appearance.qml
+msgid "Adjust the gap between tray icons (in pixels)."
+msgstr "Dostosuj odstęp między ikonami zasobnika systemowego (w pikselach)."
+
+#: ../contents/ui/config/Appearance.qml
+msgid "Charging indicator"
+msgstr "Wskaźnik ładowania"
+
+#: ../contents/ui/config/Appearance.qml
+msgid "Show charging indicator in tray"
+msgstr "Pokaż wskaźnik ładowania w zasobniku"
+
+#: ../contents/ui/config/Appearance.qml
+msgid "Battery Colors"
+msgstr "Kolory baterii"
+
+#: ../contents/ui/config/Appearance.qml
+msgid "Default"
+msgstr "Domyślny"
+
+#: ../contents/ui/config/Appearance.qml
+msgid "Use when no other color state applies. When disabled, system color is used instead."
+msgstr "Używany gdy żaden inny kolor nie ma zastosowania. Gdy wyłączone, używany jest kolor systemowy."
+
+#: ../contents/ui/config/Appearance.qml
+msgid "Charging"
+msgstr "Ładowanie"
+
+#: ../contents/ui/config/Appearance.qml
+msgid ""
+"Overrides all other colors when device is charging.\n"
+"Not all devices are currently supported!"
+msgstr ""
+"Nadpisuje wszystkie inne kolory gdy urządzenie się ładuje.\n"
+"Nie wszystkie urządzenia są aktualnie obsługiwane!"
+
+#: ../contents/ui/config/Appearance.qml
+msgid "Zone 1"
+msgstr "Strefa 1"
+
+#: ../contents/ui/config/Appearance.qml
+msgid "≤"
+msgstr "≤"
+
+#: ../contents/ui/config/Appearance.qml
+msgid "%"
+msgstr "%"
+
+#: ../contents/ui/config/Appearance.qml
+msgid "Applied when battery falls below the set threshold."
+msgstr "Stosowany gdy poziom baterii spada poniżej ustawionego progu"
+
+#: ../contents/ui/config/Appearance.qml
+msgid "Zone 2"
+msgstr "Strefa 2"
+
+#: ../contents/ui/config/Modules.qml
+msgid "OpenLinkHub Integration"
+msgstr "Integracja z OpenLinkHub"
+
+#: ../contents/ui/config/Modules.qml
+msgid "Enable"
+msgstr "Włącz"
+
+#: ../contents/ui/config/Modules.qml
+msgid "Port: "
+msgstr "Port: "
+
+#: ../contents/ui/config/Modules.qml
+msgid "OpenRazer Integration"
+msgstr "Integracja z OpenRazer"
+
+#: ../contents/ui/config/Modules.qml
+msgid "Polling interval"
+msgstr "Interwał odpytywania"
+
+#: ../contents/ui/config/Modules.qml
+msgid "s"
+msgstr "s"
+
+#: ../contents/ui/config/Modules.qml
+msgid "Sets the interval for OpenRazer device state updates."
+msgstr "Ustawia interwał aktualizacji stanu urządzeń OpenRazer."
+
+#: ../contents/ui/config/Modules.qml
+msgid "KDE Connect Integration"
+msgstr "Integracja z KDE Connect"
+
+#: ../contents/ui/config/Modules.qml
+msgid "Sets the interval for KDE Connect device state updates."
+msgstr "Ustawia interwał aktualizacji stanu urządzeń KDE Connect."
+
+#: ../contents/ui/config/Modules.qml
+msgid "HID Devices Integration"
+msgstr "Integracja urządzeń HID"
+
+#: ../contents/ui/config/Modules.qml
+msgid ""
+"Sets the interval for re-checking HID devices when none are connected.\n"
+"When a device is active, it updates automatically."
+msgstr ""
+"Określa interwał sprawdzania urządzeń HID, gdy żadne nie jest podłączone.\n"
+"Gdy urządzenie jest aktywne, aktualizacja następuje automatycznie."
+
+#. i18n: %1 is the version number.
+#: ../contents/ui/main.qml
+msgid "BatteryWatch v%1"
+msgstr "BatteryWatch v%1"
+
+#: ../contents/ui/main.qml
+msgid "No connected devices"
+msgstr "Brak podłączonych urządzeń"
+
+#. i18n: %1 can be the device name or, in the case of multiple batteries, the battery label,
+#. or simply the word, ‘Battery’. %2 is the charge percentage value.
+#: ../contents/ui/main.qml
+msgid "%1: %2%"
+msgstr "%1: %2%"
+
+#. i18n: The delimiter when listing multiple batteries in the same device.
+#: ../contents/ui/main.qml
+msgid ", "
+msgstr ", "
+
+#. i18n: Used when there are multiple batteries in a device.
+#. %1 is the device name.
+#. %2 is the delimited list of the device's batteries and their charge percentages.
+#: ../contents/ui/main.qml
+msgid "%1 - %2"
+msgstr "%1 - %2"
+
+#: ../contents/ui/main.qml
+msgid "All devices hidden"
+msgstr "Wszystkie urządzenia są ukryte"
+
+#. i18n: %1 is the charge percentage value; the trailing % is a literal percent sign.
+#: ../contents/ui/main.qml
+msgid "%1%"
+msgstr "%1%"
+
+#: ../contents/ui/main.qml
+msgid "Device Battery Levels"
+msgstr "Poziomy baterii urządzeń"
+
+#: ../contents/ui/main.qml
+msgid "Refresh"
+msgstr "Odśwież"
+
+#: ../contents/ui/main.qml
+msgid "Refresh devices"
+msgstr "Odśwież listę urządzeń"
+
+#: ../contents/ui/main.qml ../contents/ui/providers/CompanionProvider.qml ../contents/ui/providers/HIDDevicesProvider.qml ../contents/ui/providers/OpenLinkHubProvider.qml
+msgid "Unknown Device"
+msgstr "Nieznane urządzenie"
+
+#: ../contents/ui/main.qml
+msgid "Battery"
+msgstr "Bateria"
+
+#. i18n: %1 is the battery label or simply the word, ‘Battery’. %2 is the charge percentage value.
+#. %3 is a Unicode lightning symbol displayed when the device is charging.
+#: ../contents/ui/main.qml
+msgid "%1: <span style=\"color:%4\">%2%</span>%3"
+msgstr "%1: <span style=\"color:%4\">%2%</span>%3"
+
+#: ../contents/ui/main.qml
+msgid "Disconnect"
+msgstr "Rozłącz"
+
+#: ../contents/ui/main.qml ../contents/ui/providers/CompanionProvider.qml ../contents/ui/providers/UPowerProvider.qml
+msgid "Disconnect device"
+msgstr "Rozłącz urządzenie"
+
+#: ../contents/ui/main.qml
+msgid "Hide"
+msgstr "Ukryj"
+
+#: ../contents/ui/main.qml
+msgid "Show"
+msgstr "Pokaż"
+
+#: ../contents/ui/main.qml
+msgid "Hide from tray"
+msgstr "Ukryj z zasobnika systemowego"
+
+#: ../contents/ui/main.qml
+msgid "Show in tray"
+msgstr "Pokaż w zasobniku systemowym"
+
+#. i18n: %1 is the charge percentage value, %2 is an optional charging indicator suffix (e.g. " ⚡") or empty string. %% is a literal percent sign.
+#: ../contents/ui/main.qml
+msgid "%1%%2"
+msgstr "%1%%2"
+
+#: ../contents/ui/main.qml
+msgid "No connected devices with battery info found"
+msgstr "Brak urządzeń zgłaszających stan baterii"
+
+#: ../contents/ui/providers/CompanionProvider.qml
+msgid "BatteryWatch: Companion service disconnected"
+msgstr "BatteryWatch: Usługa towarzysząca rozłączona"
+
+#: ../contents/ui/providers/CompanionProvider.qml
+msgid "BatteryWatch: Companion service connected"
+msgstr "BatteryWatch: Usługa towarzysząca połączona"
+
+#: ../contents/ui/providers/CompanionProvider.qml
+msgid "BatteryWatch: Failed to parse companion data:"
+msgstr "BatteryWatch: Przetwarzanie danych usługi towarzyszącej nie powiodło się: "
+
+#: ../contents/ui/providers/KDEConnectProvider.qml
+msgid "Unpair KDE Connect device"
+msgstr "Rozparuj urządzenie KDE Connect"
+
+#: ../contents/ui/providers/KDEConnectProvider.qml
+msgid "BatteryWatch: KDE Connect daemon unavailable"
+msgstr "BatteryWatch: Usługa KDE Connect niedostępna"
+
+#: ../contents/ui/providers/KDEConnectProvider.qml
+msgid "BatteryWatch: KDE Connect daemon connected"
+msgstr "BatteryWatch: Usługa KDE Connect połączona"
+
+#. i18n: %1 is the number of devices found.
+#: ../contents/ui/providers/OpenLinkHubProvider.qml
+msgid "Devices found: %1"
+msgstr "Znaleziono %1 urządzeń"
+
+#. i18n: %1 is the error.
+#: ../contents/ui/providers/OpenLinkHubProvider.qml
+msgid "Server error: %1"
+msgstr "Błąd serwera: %1"
+
+#: ../contents/ui/providers/OpenLinkHubProvider.qml
+msgid "Server responded without any battery data!"
+msgstr "Odpowiedź serwera nie zawierała informacji o baterii!"
+
+#: ../contents/ui/providers/OpenLinkHubProvider.qml
+msgid "Failed to parse battery data:"
+msgstr "Nie udało się przetworzyć danych baterii:"
+
+#: ../contents/ui/providers/OpenLinkHubProvider.qml
+msgid "Invalid battery data received:"
+msgstr "Otrzymane dane dotyczące baterii są nieprawidłowe:"
+
+#: ../contents/ui/providers/OpenLinkHubProvider.qml
+msgid "Invalid device data for serial:"
+msgstr "Dane urządzenia dla następującego numeru seryjnego są nieprawidłowe:"
+
+#: ../contents/ui/providers/OpenLinkHubProvider.qml
+msgid "Error processing battery data:"
+msgstr "Błąd podczas przetwarzania danych baterii:"
+
+#: ../contents/ui/providers/OpenLinkHubProvider.qml
+msgid "Invalid battery device data, skipping"
+msgstr "Nieprawidłowe dane baterii urządzenia zostały pominięte"
+
+#. i18n: %1 is the serial number of the device.
+#: ../contents/ui/providers/OpenLinkHubProvider.qml
+msgid "Device '%1' is not connected, removing."
+msgstr "Urządzenie '%1' nie jest podłączone i zostanie usunięte."
+
+#: ../contents/ui/providers/OpenLinkHubProvider.qml
+msgid "Processed devices:"
+msgstr "Urządzenia przetworzone:"
+
+#: ../contents/ui/providers/OpenLinkHubProvider.qml
+msgid "Invalid device data received for device creation"
+msgstr "Otrzymano nieprawidłowe dane o urządzeniu podczas utworzenia urządzenia"
+
+#: ../contents/ui/providers/OpenLinkHubProvider.qml
+msgid "Invalid battery device data for device creation"
+msgstr "Otrzymano nieprawidłowe dane o baterii podczas utworzenia urządzenia"
+
+#. i18n: %1 is the serial number of the device.
+#: ../contents/ui/providers/OpenLinkHubProvider.qml
+msgid "Device '%1' is not connected, skipping."
+msgstr "Urządzenie '%1' nie jest podłączone i zostało pominięte"
+
+#. i18n: %1 is the serial number of the device.
+#: ../contents/ui/providers/OpenLinkHubProvider.qml
+msgid "Fetching device data for serial: %1"
+msgstr "Pobieranie informacji o urządzeniu dla numeru seryjnego '%1'"
+
+#. i18n: %1 is the serial number of the device.
+#: ../contents/ui/providers/OpenLinkHubProvider.qml
+msgid "Successfully fetched device data for serial: %1"
+msgstr "Pomyślnie pobrano dane urządzenia dla numeru seryjnego: %1"
+
+#: ../contents/ui/providers/OpenLinkHubProvider.qml
+msgid "Failed to parse device data:"
+msgstr "Nie udało się przetworzyć danych urządzenia:"
+
+#. i18n: %1 is the serial number of the device.
+#: ../contents/ui/providers/OpenLinkHubProvider.qml
+msgid "Server error fetching device '%1':"
+msgstr "Wystąpił błąd serwera podczas pobierania informacji o urządzeniu dla numeru seryjnego '%1':"
+
+#: ../contents/ui/providers/OpenRazerProvider.qml
+msgid "Unknown Razer Device"
+msgstr "Nieznane urządzenie Razer"
+
+#. i18n: Used when a device is known by BatteryWatch to be misreported by UPower.
+#. %1 is the device's model name. %2 is the erroneously reported device type (e.g.: ‘mouse’).
+#. %3 is the correct device type.
+#: ../contents/ui/providers/UPowerProvider.qml
+msgid "BatteryWatch: Applying UPower device override for '%1': %2 -> %3"
+msgstr "BatteryWatch: Nadpisywanie urządzenia UPower. '%1': %2 -> %3"
+
+#~ msgid "Steam Controller 2 Integration"
+#~ msgstr "Integracja z Steam Controller 2"
+
+#~ msgid ""
+#~ "Sets the interval for Steam Controller 2 state updates when idle or not connected.\n"
+#~ "When active, the controller updates automatically."
+#~ msgstr ""
+#~ "Ustawia interwał aktualizacji stanu Steam Controller 2, gdy jest bezczynny lub niepodłączony.\n"
+#~ "Gdy aktywny, kontroler aktualizuje się automatycznie."
+
+#~ msgid "Enable: "
+#~ msgstr "Włącz: "
+
+#~ msgid "Enabled"
+#~ msgstr "Włączona"

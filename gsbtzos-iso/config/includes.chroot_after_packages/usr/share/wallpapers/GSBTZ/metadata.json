@@ -1,0 +1,13 @@
+{
+    "KPlugin": {
+        "Authors": [
+            {
+                "Name": "gsbtzos"
+            }
+        ],
+        "Id": "GSBTZ",
+        "License": "CC-BY-SA-4.0",
+        "Name": "gsbtzos",
+        "Version": "1.0"
+    }
+}

@@ -1,0 +1,8 @@
+[org.kde.kdecoration2]
+BorderSize=Normal
+NoPlugin=false
+library=org.kde.kwin.aurorae.v2
+theme=__aurorae__svg__windows-classic-hidpi
+
+[TabBox]
+LayoutName=org.kde.breeze.desktop

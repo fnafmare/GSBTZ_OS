@@ -1,0 +1,5 @@
+[Desktop Entry]
+Type=Application
+Name=gsbtzos installer icon
+Exec=/usr/local/bin/gsbtzos-live-installer-icon
+NoDisplay=true

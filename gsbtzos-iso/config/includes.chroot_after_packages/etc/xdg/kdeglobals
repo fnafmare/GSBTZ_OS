@@ -1,0 +1,10 @@
+[General]
+ColorScheme=GSBTZ_OS11
+
+[Icons]
+Theme=Memphis98
+
+[KDE]
+LookAndFeelPackage=GSBTZ_OS1
+SingleClick=false
+widgetStyle=Windows

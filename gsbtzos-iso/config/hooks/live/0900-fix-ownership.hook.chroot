@@ -1,0 +1,9 @@
+#!/bin/bash
+chown -R root:root /etc/skel /etc/calamares /etc/xdg /etc/firefox-esr \
+  /etc/sddm.conf.d /etc/plymouth /var/lib/swcatalog 2>/dev/null || true
+for d in icons wallpapers sounds color-schemes plasma aurorae sddm calamares \
+         pixmaps plymouth desktop-base; do
+  if [ -d "/usr/share/$d" ]; then
+    chown -R root:root "/usr/share/$d" || true
+  fi
+done

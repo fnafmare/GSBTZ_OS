@@ -1,0 +1,5 @@
+#!/bin/sh
+[ -d /run/live/medium ] || exit 0
+mkdir -p "$HOME/Desktop"
+cp /usr/share/applications/calamares-install-debian.desktop "$HOME/Desktop/"
+chmod +x "$HOME/Desktop/calamares-install-debian.desktop"

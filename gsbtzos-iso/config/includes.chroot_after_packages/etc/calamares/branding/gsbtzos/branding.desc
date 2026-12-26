@@ -1,0 +1,39 @@
+---
+componentName:   gsbtzos
+welcomeStyleCalamares: true
+welcomeExpandingLogo: true
+windowExpanding: normal
+windowSize: 800px,580px
+windowPlacement: center
+
+strings:
+    productName:         gsbtzos
+    shortProductName:    gsbtzos
+    version:             1.0
+    shortVersion:        1.0
+    versionedName:       gsbtzos 1.0
+    shortVersionedName:  gsbtzos 1.0
+    bootloaderEntryName: gsbtzos
+    productUrl:          https://gsbtz.site/
+    supportUrl:          https://gsbtz.site/
+    knownIssuesUrl:      https://gsbtz.site/
+    releaseNotesUrl:     https://gsbtz.site/
+    donateUrl:           https://gsbtz.site/
+
+sidebar: widget
+navigation: widget
+
+images:
+    productLogo:         "gsbtzos-logo-white.png"
+    productIcon:         "gsbtzos-logo.png"
+    productWelcome:      "welcome.png"
+
+slideshow:               "show.qml"
+
+style:
+   SidebarBackground:    "#26475b"
+   SidebarText:          "#FFFFFF"
+   SidebarTextCurrent:   "#fbfbfb"
+   SidebarBackgroundCurrent: "#265370"
+
+slideshowAPI: 2

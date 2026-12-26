@@ -17,6 +17,14 @@
 4. Expecta.
 5. Iterum ora.
 
+## Applicationes KDE
+Dolphin, Konsole, Kate, KWrite, KCalc, Okular, Gwenview, Ark, KolourPaint,
+Spectacle, KDE Connect, KTorrent, KGet, Dragon Player, Elisa, Kdenlive, Krita
+et alii.
+
+## Aedificatio
+Fons et instructio aedificandi in [docs/BUILDING.md](docs/BUILDING.md).
+
 ## Quaestiones
 **Cur non laborat?** Quia potest.
 

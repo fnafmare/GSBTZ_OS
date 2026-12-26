@@ -1,0 +1,19 @@
+{
+    "KPackageStructure": "Plasma/LookAndFeel",
+    "KPlugin": {
+        "Authors": [
+            {
+                "Email": "",
+                "Name": "gsbtzos"
+            }
+        ],
+        "Description": "gsbtzos 1.0 — Windows Classic style",
+        "Id": "GSBTZ_OS1",
+        "License": "GPL-2.0-or-later",
+        "Name": "GSBTZ_OS1",
+        "Website": "https://gsbtz.site/"
+    },
+    "Keywords": "Desktop;Workspace;Appearance;Look and Feel;",
+    "X-Plasma-APIVersion": "2",
+    "X-Plasma-MainScript": "default"
+}

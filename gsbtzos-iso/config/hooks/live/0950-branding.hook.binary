@@ -1,0 +1,18 @@
+#!/bin/bash
+set -e
+
+# Brand the live boot menus (syslinux for BIOS, GRUB for UEFI).
+cp ../config/branding/splash-800x600.png boot/grub/splash.png
+cp ../config/branding/splash-640x480.png isolinux/splash.png
+
+sed -i \
+  -e 's/menuentry "Live system (amd64 fail-safe mode)"/menuentry "gsbtzos 1.0 — Live system (failsafe)"/' \
+  -e 's/menuentry "Live system (amd64)"/menuentry "gsbtzos 1.0 — Live system"/' \
+  boot/grub/grub.cfg
+
+sed -i \
+  -e 's/Live system (amd64 fail-safe mode)/gsbtzos 1.0 Live system (failsafe)/' \
+  -e 's/Live system (amd64)/gsbtzos 1.0 Live system/' \
+  isolinux/live.cfg
+
+sed -i 's/^menu title Boot menu/menu title gsbtzos 1.0/' isolinux/menu.cfg

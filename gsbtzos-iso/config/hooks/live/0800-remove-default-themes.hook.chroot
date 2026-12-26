@@ -1,0 +1,44 @@
+#!/bin/bash
+set -e
+
+# Remove Debian desktop-base wallpapers, keeping the KDE Breeze wallpaper.
+for d in \
+  DebianTheme FuturePrototype FuturePrototypeWithLogo Joy JoyInksplat \
+  JoyLockScreen Lines LinesLockScreen MoonlightLockScreen SoftWaves \
+  SoftWavesLockScreen SpaceFun ceratopsian ceratopsian_wallpaper emerald \
+  emerald_wallpaper homeworld homeworld_wallpaper moonlight; do
+  rm -rf "/usr/share/wallpapers/$d"
+done
+
+# Remove Debian and extra KDE global themes; keep Breeze as a fallback.
+rm -rf /usr/share/plasma/look-and-feel/org.debian.desktop
+rm -rf /usr/share/plasma/look-and-feel/org.kde.breezedark.desktop
+rm -rf /usr/share/plasma/look-and-feel/org.kde.breezetwilight.desktop
+
+# Remove Debian SDDM themes; keep Breeze and gsbtzos.
+rm -rf /usr/share/sddm/themes/debian-breeze
+rm -rf /usr/share/sddm/themes/debian-theme
+update-alternatives --remove sddm-debian-theme \
+  /usr/share/sddm/themes/debian-breeze 2>/dev/null || true
+
+# Remove the unused Debian Calamares branding.
+rm -rf /etc/calamares/branding/debian
+rm -f /etc/calamares/branding/gsbtzos/debian-logo.png
+
+# Remove Debian-branded Plymouth themes; keep joy (rebranded), text, details.
+for d in debian-theme spacefun ceratopsian emerald futureprototype homeworld \
+         lines moonlight softwaves tribar; do
+  rm -rf "/usr/share/plymouth/themes/$d"
+done
+
+# Drop the legacy BreezeClassic colour scheme.
+rm -f /usr/share/color-schemes/BreezeClassic.colors
+
+# Replace the active desktop-base GRUB background with the gsbtzos one.
+ACTIVE_THEME="$(readlink -f /usr/share/desktop-base/active-theme 2>/dev/null || true)"
+if [ -n "$ACTIVE_THEME" ] && [ -d "$ACTIVE_THEME/grub" ]; then
+  cp -f /usr/share/desktop-base/gsbtzos-theme/grub/grub-16x9.png \
+        "$ACTIVE_THEME/grub/grub-16x9.png"
+  cp -f /usr/share/desktop-base/gsbtzos-theme/grub/grub-4x3.png \
+        "$ACTIVE_THEME/grub/grub-4x3.png"
+fi
