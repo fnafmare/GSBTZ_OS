@@ -49,8 +49,17 @@
 - `out/gsbtzos-latest.iso` — 3 204 448 256 байт (2.98 ГиБ), гибридный ISO
   (BIOS `/isolinux/isolinux.bin` + UEFI `/boot/grub/efi.img`), метка тома
   `GSBTZOS`.
-- MD5: `7ebf8b6ba91d5a75bfa2f7a85bf62397`
-- SHA256: `3dec7512e428d4d617aaac39d39d6d36d31cda58ec1c77c6cdcfdf28372d2fe6`
+- MD5 ISO: `7ebf8b6ba91d5a75bfa2f7a85bf62397`
+- SHA256 ISO: `3dec7512e428d4d617aaac39d39d6d36d31cda58ec1c77c6cdcfdf28372d2fe6`
+- `out/gsbtzos-1.0-amd64.tar.gz` — 3 188 114 957 байт (2.97 ГиБ), внутри
+  `gsbtzos-1.0-amd64.iso`; MD5: `193cb1ecff43d7d79caed282a20ef7ea`, SHA256:
+  `13bc88c4520e664f9a2f249adbd92095c3ed88a3cf96bb10e323a835ed7d59dc`.
+- Для GitHub Releases архив разбит на две части (обе < 2 ГиБ):
+  `gsbtzos-1.0-amd64.tar.gz.part-01` (2 000 000 000 байт, SHA256
+  `730843be8488ad350fd63a253cde6f539d9d49936d6fcd7000a66592a42c5015`) и
+  `gsbtzos-1.0-amd64.tar.gz.part-02` (1 188 114 957 байт, SHA256
+  `3d286f2ebc33f2ebdfe40910a16d24cc0fc4868c09ce526551ab2db9323c108f`).
+  Опубликовано в релизе `v1.0` вместе с `SHA256SUMS.txt` и `MD5SUMS.txt`.
 - `scripts/verify.sh`: **VERIFY OK** (включая проверки LegsBreaker, браузера по
   умолчанию, удаления Firefox и автозапуска GSBTZ Prank); `logs/build.exit`: `0`.
 - В chroot проверено: `xdg-mime`/`xdg-settings`/`gio mime` возвращают

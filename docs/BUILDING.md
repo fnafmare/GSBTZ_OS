@@ -124,6 +124,19 @@ md5sum out/gsbtzos-latest.iso
 sha256sum out/gsbtzos-latest.iso
 ```
 
+Для релиза на GitHub (лимит 2 ГиБ на файл) ISO пакуется в `tar.gz` и делится на
+части:
+
+```bash
+tar -czf out/gsbtzos-1.0-amd64.tar.gz \
+  --transform 's,^gsbtzos-latest\.iso$,gsbtzos-1.0-amd64.iso,' \
+  -C out gsbtzos-latest.iso
+split -b 2000000000 -d -a 2 --numeric-suffixes=1 \
+  out/gsbtzos-1.0-amd64.tar.gz out/release/gsbtzos-1.0-amd64.tar.gz.part-
+sha256sum out/gsbtzos-1.0-amd64.tar.gz out/gsbtzos-latest.iso \
+  out/release/gsbtzos-1.0-amd64.tar.gz.part-*
+```
+
 Каталог `out/`, как и `chroot/`, `binary/`, `cache/`, `.build/`, `logs/` и
 `theme-build/`, указан в `.gitignore` — в репозиторий их коммитить не нужно.
 
