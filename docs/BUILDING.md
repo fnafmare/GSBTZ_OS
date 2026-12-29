@@ -18,8 +18,9 @@ gsbtzos-iso/
   binary/ chroot/ cache/ .build/        # генерируется при сборке (не коммитить)
 scripts/
   10-lb-config.sh                       # lb config (запускается в контейнере)
-  20-apply-theme.sh                     # тема, иконки, обои, Pictures/Music, Firefox (хост)
+  20-apply-theme.sh                     # тема, иконки, обои, Pictures/Music, браузер по умолчанию (хост)
   21-branding-extra.sh                  # логотипы, splash, хуки, GRUB/syslinux (хост)
+  25-install-legsbreaker.sh             # распаковка LegsBreaker AppImage в includes (хост)
   build.sh                              # полная пересборка ISO (контейнер)
   verify.sh                             # проверка содержимого squashfs (контейнер)
 assets/                                 # логотипы, баннер и материалы для GitHub
@@ -70,22 +71,39 @@ docs/                                   # документация по сбор
 HOST_HOME=/путь/к/дому bash scripts/20-apply-theme.sh
 ```
 
+Для браузера нужен AppImage LegsBreaker (`$HOST_HOME/Apps/LegsBreaker-158.0.8127.88-x86_64.appimage`
+по умолчанию). Путь можно переопределить переменной `LEGSBREAKER_APPIMAGE`:
+
+```bash
+LEGSBREAKER_APPIMAGE=/путь/к/LegsBreaker-158.0.8127.88-x86_64.appimage \
+  bash scripts/25-install-legsbreaker.sh
+```
+
+Скрипт распаковывает AppImage в
+`gsbtzos-iso/config/includes.chroot_after_packages/` (`/usr/lib/legsbreaker`,
+`/usr/bin/legsbreaker`, `.desktop`, иконки и документация). Сам бинарный payload
+`/usr/lib/legsbreaker/` в git не хранится и указан в `.gitignore` — без запуска
+`25-install-legsbreaker.sh` собрать ISO с браузером нельзя.
+
 ## Порядок сборки
 
 Из корня репозитория на хосте:
 
 ```bash
-# 1. Применить тему, обои, логотипы, Pictures/Music, настройки Firefox и т.д.
+# 1. Применить тему, обои, логотипы, Pictures/Music, настройки браузера и т.д.
 bash scripts/20-apply-theme.sh
 
-# 2. Сгенерировать векторные логотипы, splash-экраны, хуки брендирования
+# 2. Распаковать LegsBreaker AppImage в include-дерево
+bash scripts/25-install-legsbreaker.sh
+
+# 3. Сгенерировать векторные логотипы, splash-экраны, хуки брендирования
 bash scripts/21-branding-extra.sh
 
-# 3. Пересобрать ISO внутри контейнера (live-build)
+# 4. Пересобрать ISO внутри контейнера (live-build)
 docker exec gsbtzos-builder bash /build/scripts/build.sh
 cat logs/build.exit   # должно быть 0
 
-# 4. Проверить содержимое squashfs
+# 5. Проверить содержимое squashfs
 docker exec gsbtzos-builder bash /build/scripts/verify.sh
 ```
 
@@ -120,7 +138,12 @@ sha256sum out/gsbtzos-latest.iso
   вспомогательные скрипты, запускаются внутри контейнера (`/build`).
 - Порядок хуков в `gsbtzos-iso/config/hooks/live/` важен: `0100` пишет
   `os-release`/`lsb-release`, `0200` — ярлык установщика, `0250` — патчит
-  fetch-утилиты, `0800`/`0900`/`0950` — чистят темы и права.
+  fetch-утилиты, `0700` — настраивает LegsBreaker и `gsbtz-prank`, удаляет
+  Firefox и переключает `x-www-browser`/`gnome-www-browser`, `0800`/`0900`/`0950` —
+  чистят темы и права.
+- `gsbtz-prank` лежит в `/usr/local/bin/gsbtz-prank`, запускается из
+  `/etc/xdg/autostart/gsbtz-prank.desktop` при входе и раскладывает
+  сломанные `.desktop`-override в `~/.local/share/applications`.
 - После `lb clean` каталог `config/hooks/live` и `config/includes...` не
   трогаются, но `auto/` пересоздаётся.
 - Если сборка упала на скачивании пакетов, проверьте DNS внутри контейнера и

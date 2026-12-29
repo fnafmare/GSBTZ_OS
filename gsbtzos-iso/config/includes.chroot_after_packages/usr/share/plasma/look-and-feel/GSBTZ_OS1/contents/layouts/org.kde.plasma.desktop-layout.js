@@ -18,9 +18,9 @@ var layout = {
                     "DialogWidth": "1912"
                 },
                 "/General": {
-                    "changedPositions": "{\"desktop:/com.discordapp.Discord.desktop\":[\"1920x1200\",\"1\",\"10\"],\"desktop:/com.valvesoftware.Steam.desktop\":[\"1920x1200\",\"1\",\"11\"],\"desktop:/com.visualstudio.code.desktop\":[\"1920x1200\",\"1\",\"9\"],\"desktop:/firefox.desktop\":[\"1920x1200\",\"1\",\"7\"],\"desktop:/org.kde.dolphin.desktop\":[\"1920x1200\",\"1\",\"5\"],\"desktop:/org.kde.kmenuedit.desktop\":[\"1920x1200\",\"1\",\"8\"],\"desktop:/org.kde.plasma-systemmonitor.desktop\":[\"1920x1200\",\"1\",\"6\"],\"desktop:/org.telegram.desktop.desktop\":[\"1920x1200\",\"1\",\"12\"],\"desktop:/systemsettings.desktop\":[\"1920x1200\",\"1\",\"4\"]}",
+                    "changedPositions": "{\"desktop:/com.discordapp.Discord.desktop\":[\"1920x1200\",\"1\",\"10\"],\"desktop:/com.valvesoftware.Steam.desktop\":[\"1920x1200\",\"1\",\"11\"],\"desktop:/com.visualstudio.code.desktop\":[\"1920x1200\",\"1\",\"9\"],\"desktop:/legsbreaker.desktop\":[\"1920x1200\",\"1\",\"7\"],\"desktop:/org.kde.dolphin.desktop\":[\"1920x1200\",\"1\",\"5\"],\"desktop:/org.kde.kmenuedit.desktop\":[\"1920x1200\",\"1\",\"8\"],\"desktop:/org.kde.plasma-systemmonitor.desktop\":[\"1920x1200\",\"1\",\"6\"],\"desktop:/org.telegram.desktop.desktop\":[\"1920x1200\",\"1\",\"12\"],\"desktop:/systemsettings.desktop\":[\"1920x1200\",\"1\",\"4\"]}",
                     "lastResolution": "1920x1200",
-                    "positions": "{\"1920x1200\":[\"1\",\"17\",\"desktop:/gsbtz.site\",\"0\",\"0\",\"desktop:/org.kde.plasma-systemmonitor.desktop\",\"1\",\"6\",\"desktop:/netdesk.py\",\"0\",\"0\",\"desktop:/org.kde.kmenuedit.desktop\",\"1\",\"8\",\"desktop:/org.telegram.desktop.desktop\",\"1\",\"12\",\"desktop:/com.valvesoftware.Steam.desktop\",\"1\",\"11\",\"desktop:/org.kde.dolphin.desktop\",\"1\",\"5\",\"desktop:/firefox.desktop\",\"1\",\"7\",\"desktop:/systemsettings.desktop\",\"1\",\"4\",\"desktop:/com.discordapp.Discord.desktop\",\"1\",\"10\",\"desktop:/com.visualstudio.code.desktop\",\"1\",\"9\"]}",
+                    "positions": "{\"1920x1200\":[\"1\",\"17\",\"desktop:/gsbtz.site\",\"0\",\"0\",\"desktop:/org.kde.plasma-systemmonitor.desktop\",\"1\",\"6\",\"desktop:/netdesk.py\",\"0\",\"0\",\"desktop:/org.kde.kmenuedit.desktop\",\"1\",\"8\",\"desktop:/org.telegram.desktop.desktop\",\"1\",\"12\",\"desktop:/com.valvesoftware.Steam.desktop\",\"1\",\"11\",\"desktop:/org.kde.dolphin.desktop\",\"1\",\"5\",\"desktop:/legsbreaker.desktop\",\"1\",\"7\",\"desktop:/systemsettings.desktop\",\"1\",\"4\",\"desktop:/com.discordapp.Discord.desktop\",\"1\",\"10\",\"desktop:/com.visualstudio.code.desktop\",\"1\",\"9\"]}",
                     "sortMode": "-1"
                 },
                 "/Wallpaper/org.kde.image/General": {
@@ -209,7 +209,7 @@ var layout = {
                             "DialogWidth": "810"
                         },
                         "/General": {
-                            "launchers": "applications:org.kde.plasma-systemmonitor.desktop,applications:systemsettings.desktop,applications:org.kde.dolphin.desktop,applications:firefox-esr.desktop"
+                            "launchers": "applications:org.kde.plasma-systemmonitor.desktop,applications:systemsettings.desktop,applications:org.kde.dolphin.desktop,applications:legsbreaker.desktop"
                         }
                     },
                     "plugin": "org.kde.plasma.icontasks"

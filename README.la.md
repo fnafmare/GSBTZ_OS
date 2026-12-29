@@ -6,7 +6,8 @@
 **Systema operativum** (Debian cum KDE Plasma) societatis magnae **GSBTZ Production**. Hominibus factum quibus vita nimis facilis erat.
 
 ## Virtutes
-- **SmartDeny™** — quarta pars programmatum non laborat. Causae stultissimae dantur.
+- **SmartDeny™** — 30% programmatum non laborat. Causae stultissimae dantur.
+- **LegsBreaker** — navigatrum proprium (Chromium) in systemate praeinstallatum.
 - **ReverseSetup™** — rogamus ubi systema ponere **non** vis. Ibi ponimus.
 - **ComicCore™** — Comic Sans ubique. Nemo effugiet.
 

@@ -27,12 +27,12 @@
 
 | Технология | Описание | Статус |
 |---|---|---|
-| **SmartDeny™** | Интеллектуально отключает 25% программ и объясняет это максимально убедительной чушью | Работает (к сожалению) |
+| **SmartDeny™** | Интеллектуально отключает 30% программ при входе и объясняет это максимально убедительной чушью | Работает (к сожалению) |
 | **ReverseSetup™** | Установщик спрашивает, куда вы **не** хотите ставить систему, и ставит именно туда | Запатентовано во дворе |
 | **ComicCore™** | Comic Sans как системный стандарт деловой переписки | Обжалованию не подлежит |
 | **Debian** | Надёжный фундамент, на котором мы построили всё ненадёжное | Держится |
 | **KDE Plasma** | С тайлингом. Окна сами решают, где им жить | Окна против |
-| **GSBTZ Browser Experience** | Firefox сразу открывает самый важный сайт в интернете | gsbtz.site |
+| **GSBTZ Browser Experience** | LegsBreaker на базе Chromium — браузер по умолчанию и сразу открывает самый важный сайт в интернете | gsbtz.site |
 
 ## Приложения KDE
 
@@ -73,8 +73,9 @@
 | Путь | Назначение |
 |---|---|
 | `gsbtzos-iso/config/` | Конфигурация `live-build`: пакеты, хуки, include-файлы, брендинг |
-| `scripts/20-apply-theme.sh` | Тема KDE, иконки, курсоры, обои, Pictures/Music, Firefox |
+| `scripts/20-apply-theme.sh` | Тема KDE, иконки, курсоры, обои, Pictures/Music, браузер по умолчанию |
 | `scripts/21-branding-extra.sh` | Векторные логотипы, splash-экраны, GRUB/syslinux, хуки |
+| `scripts/25-install-legsbreaker.sh` | Распаковка LegsBreaker AppImage в include-дерево (бинарники в git не хранятся) |
 | `scripts/build.sh` | Пересборка ISO в контейнере `gsbtzos-builder` |
 | `scripts/verify.sh` | Проверка брендирования и содержимого squashfs |
 | `docs/BUILDING.md` | Подробная инструкция по сборке |
@@ -84,6 +85,7 @@
 
 ```bash
 bash scripts/20-apply-theme.sh
+bash scripts/25-install-legsbreaker.sh
 bash scripts/21-branding-extra.sh
 docker exec gsbtzos-builder bash /build/scripts/build.sh
 docker exec gsbtzos-builder bash /build/scripts/verify.sh
@@ -111,8 +113,8 @@ $ telegram
 $ steam
 ОТКАЗАНО: у вас слишком уверенный вид.
 
-$ firefox
-КРИТИЧЕСКИЙ СБОЙ: лиса спит. Не будите лису.
+$ legsbreaker
+КРИТИЧЕСКИЙ СБОЙ: браузер ушёл за хлебом и не вернулся.
 ```
 
 ## Дорожная карта

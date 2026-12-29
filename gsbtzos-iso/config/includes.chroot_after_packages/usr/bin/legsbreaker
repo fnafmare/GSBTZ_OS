@@ -1,0 +1,6 @@
+#!/bin/sh
+# LegsBreaker — launches the bundled Chromium-based binary with a clean profile.
+exec /usr/lib/legsbreaker/chrome \
+  --no-default-browser-check \
+  --user-data-dir="${XDG_CONFIG_HOME:-$HOME/.config}/legsbreaker" \
+  "$@"

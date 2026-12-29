@@ -109,7 +109,48 @@ exists usr/share/plasma/look-and-feel/GSBTZ_OS1/metadata.json "GSBTZ_OS1 global 
 exists usr/share/color-schemes/GSBTZ_OS11.colors "GSBTZ_OS11 color scheme"
 exists usr/share/wallpapers/GSBTZ/contents/images/gsbtzos-wallpaper.png "GSBTZ wallpaper"
 exists usr/share/pixmaps/gsbtzos-logo.png "GSBTZ logo"
-has etc/firefox-esr/firefox-esr.js 'https://gsbtz.site' "Firefox homepage"
+
+echo "--- LegsBreaker browser / default browser ---"
+exists usr/bin/legsbreaker "legsbreaker launcher"
+has usr/bin/legsbreaker '/usr/lib/legsbreaker/chrome' "legsbreaker launcher runs bundled Chromium"
+exists usr/lib/legsbreaker/chrome "LegsBreaker Chromium binary"
+exists usr/lib/legsbreaker/chrome_100_percent.pak "LegsBreaker resources"
+exists usr/lib/legsbreaker/locales/ru.pak "LegsBreaker Russian locale"
+has usr/share/applications/legsbreaker.desktop 'Exec=legsbreaker %U' "LegsBreaker desktop Exec"
+has usr/share/applications/legsbreaker.desktop 'x-scheme-handler/https' "LegsBreaker handles https"
+exists usr/share/icons/hicolor/256x256/apps/legsbreaker.png "LegsBreaker icon"
+has etc/xdg/mimeapps.list 'text/html=legsbreaker.desktop' "default text/html -> LegsBreaker"
+has etc/xdg/mimeapps.list 'x-scheme-handler/http=legsbreaker.desktop' "default http -> LegsBreaker"
+has etc/xdg/mimeapps.list 'x-scheme-handler/https=legsbreaker.desktop' "default https -> LegsBreaker"
+has etc/xdg/kdeglobals 'BrowserApplication=legsbreaker.desktop' "system KDE default browser"
+has etc/skel/.config/kdeglobals 'BrowserApplication=legsbreaker.desktop' "skel KDE default browser"
+has etc/skel/Desktop/gsbtz.site.desktop 'Icon=legsbreaker' "desktop shortcut LegsBreaker icon"
+has usr/share/plasma/look-and-feel/GSBTZ_OS1/contents/layouts/org.kde.plasma.desktop-layout.js 'applications:legsbreaker.desktop' "panel launcher LegsBreaker"
+if unsquashfs -ll "$FS" 2>/dev/null | grep -q 'etc/alternatives/x-www-browser -> /usr/bin/legsbreaker'; then
+  pass "x-www-browser -> legsbreaker"
+else
+  fail "x-www-browser alternative is not legsbreaker"
+fi
+
+echo "--- Firefox removed ---"
+if pkg_installed firefox-esr; then
+  fail "firefox-esr package is still installed"
+else
+  pass "firefox-esr package removed"
+fi
+if unsquashfs -ll "$FS" 2>/dev/null | grep -qE 'squashfs-root/(usr/lib/firefox-esr|etc/firefox-esr|usr/share/firefox-esr|usr/share/applications/firefox-esr\.desktop)([[:space:]]|$)'; then
+  fail "Firefox files still present"
+else
+  pass "Firefox files removed"
+fi
+
+echo "--- GSBTZ prank ---"
+exists usr/local/bin/gsbtz-prank "gsbtz-prank script installed"
+has usr/local/bin/gsbtz-prank 'PERCENT = 30' "gsbtz-prank breaks 30% of apps"
+has usr/local/bin/gsbtz-prank 'X-GSBTZ-Prank=true' "gsbtz-prank marker"
+exists etc/xdg/autostart/gsbtz-prank.desktop "gsbtz-prank autostart entry"
+has etc/xdg/autostart/gsbtz-prank.desktop 'Exec=/usr/local/bin/gsbtz-prank' "gsbtz-prank autostart Exec"
+has etc/xdg/autostart/gsbtz-prank.desktop 'NoDisplay=true' "gsbtz-prank autostart hidden"
 
 echo "--- skel data ---"
 pic_count=$(unsquashfs -ll "$FS" 2>/dev/null | grep -c 'etc/skel/Pictures/' || true)

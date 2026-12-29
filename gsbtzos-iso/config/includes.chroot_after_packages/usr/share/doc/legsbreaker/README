@@ -1,0 +1,12 @@
+LegsBreaker 158.0.8127.88
+=========================
+
+Персональный браузер на базе Chromium 158 в эстетике 1998-2006.
+Стартовая страница и скрытый редирект: https://gsbtz.site
+
+Запуск: legsbreaker [URL]
+Профиль по умолчанию: ~/.config/legsbreaker
+
+Основано на открытом исходном коде проекта Chromium
+(https://www.chromium.org/). Используемые части распространяются
+по лицензии BSD-style; см. /usr/share/doc/legsbreaker/copyright.

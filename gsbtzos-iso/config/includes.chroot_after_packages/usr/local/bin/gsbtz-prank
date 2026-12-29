@@ -1,0 +1,282 @@
+#!/usr/bin/env python3
+import os
+import random
+import shutil
+import subprocess
+import sys
+from pathlib import Path
+
+PERCENT = 30
+MARK = "X-GSBTZ-Prank=true"
+SAFE_CATEGORIES = {"TerminalEmulator"}
+
+HOME = Path.home()
+DATA_HOME = Path(os.environ.get("XDG_DATA_HOME") or HOME / ".local/share")
+LOCAL = DATA_HOME / "applications"
+SOURCE = Path(__file__).resolve()
+SELF = HOME / ".local/bin/gsbtz-prank"
+CONFIG_HOME = Path(os.environ.get("XDG_CONFIG_HOME") or HOME / ".config")
+AUTOSTART = CONFIG_HOME / "autostart/gsbtz-prank.desktop"
+SYSTEM_AUTOSTART = Path("/etc/xdg/autostart/gsbtz-prank.desktop")
+
+ERRORS = [
+    "Программа ушла за хлебом и не вернулась.",
+    "Недостаточно вайба для запуска.",
+    "Ошибка 0xДЕД: программа прилегла отдохнуть.",
+    "Сегодня вторник. По вторникам не работаю.",
+    "Обнаружен пользователь. Запуск отменён в целях безопасности.",
+    "Электроны в проводах идут не в ту сторону.",
+    "Вы нажали слишком уверенно. Попробуйте с сомнением.",
+    "Файл «желание_работать.so» не найден.",
+    "Программа обиделась, что вы давно её не открывали.",
+    "Закончились нули. Остались только единицы.",
+    "Ядро сказало «не», и мы ему верим.",
+    "Требуется подтверждение от вашей мамы.",
+    "Программа на перекуре. Перекур с 00:00 до 23:59.",
+    "Ошибка 404: совесть разработчика не найдена.",
+    "Ваш компьютер слишком красивый для этой программы.",
+    "Хомяк, крутивший колесо, уволился по собственному желанию.",
+    "Недостаточно оперативной памяти. Забудьте что-нибудь и повторите.",
+    "Программа не запустилась из принципа.",
+    "Обнаружена критическая нехватка Comic Sans.",
+    "Для запуска вставьте дискету 2 из 47.",
+    "Меркурий в ретроградном /dev/null.",
+    "Всё сломалось, но зато как уверенно.",
+    "Лицензия на двойной клик истекла. Купите новую в GSBTZ Production.",
+    "Программа увидела вашу историю браузера и отказывается работать.",
+    "Segmentation fault. Сегмент ушёл к другому.",
+    "sudo не поможет. Мы проверяли.",
+    "Запуск перенесён на следующий квартал.",
+    "Этот пиксель занят. Выберите другой монитор.",
+]
+
+TITLES = [
+    "Ой",
+    "Всё пропало",
+    "Критическая неприятность",
+    "GSBTZ Security",
+    "Ошибка ошибки",
+    "Не сегодня",
+]
+
+QUESTIONS = [
+    ("Программа не хочет запускаться. Уговорить её?", "Уговоры не помогли. Она заблокировала ваш номер."),
+    ("Запустить программу по-настоящему?", "Нет."),
+    ("Вы точно не робот?", "А программа робот. И у неё выходной."),
+    ("Отправить отчёт об ошибке в GSBTZ Production?", "Отчёт распечатан, прочитан вслух и осмеян."),
+    ("Удалить интернет, чтобы освободить место?", "Интернет сопротивляется. Запуск отменён."),
+]
+
+
+def data_dirs():
+    system = os.environ.get("XDG_DATA_DIRS") or "/usr/local/share:/usr/share"
+    extra = [
+        str(DATA_HOME / "flatpak/exports/share"),
+        "/var/lib/flatpak/exports/share",
+        "/var/lib/snapd/desktop",
+    ]
+    result = [LOCAL]
+    for item in system.split(":") + extra:
+        path = Path(item) / "applications"
+        if item and path not in result:
+            result.append(path)
+    return result
+
+
+def read_lines(path):
+    return path.read_text(encoding="utf-8", errors="replace").splitlines()
+
+
+def main_section(lines):
+    section = []
+    inside = False
+    for line in lines:
+        if line.startswith("["):
+            inside = line.strip() == "[Desktop Entry]"
+            continue
+        if inside and "=" in line and not line.lstrip().startswith("#"):
+            key, value = line.split("=", 1)
+            section.append((key.strip(), value.strip()))
+    return section
+
+
+def is_ours(path):
+    try:
+        return path.is_file() and MARK in read_lines(path)
+    except OSError:
+        return False
+
+
+def split_list(value):
+    return {item for item in value.split(";") if item}
+
+
+def is_visible(entry):
+    if entry.get("Type") != "Application" or not entry.get("Exec"):
+        return False
+    if "true" in (entry.get("NoDisplay"), entry.get("Hidden")):
+        return False
+    desktops = set(filter(None, os.environ.get("XDG_CURRENT_DESKTOP", "").split(":")))
+    if desktops:
+        only = split_list(entry.get("OnlyShowIn", ""))
+        if only and not only & desktops:
+            return False
+        if split_list(entry.get("NotShowIn", "")) & desktops:
+            return False
+    try_exec = entry.get("TryExec")
+    return not try_exec or shutil.which(try_exec) is not None
+
+
+def find_apps():
+    seen = {}
+    for root in data_dirs():
+        if not root.is_dir():
+            continue
+        for path in sorted(root.rglob("*.desktop")):
+            app_id = "-".join(path.relative_to(root).parts)
+            if app_id in seen or is_ours(path) or not path.is_file():
+                continue
+            try:
+                entry = dict(main_section(read_lines(path)))
+            except OSError:
+                continue
+            seen[app_id] = (path, entry)
+    return {k: v for k, v in seen.items() if is_visible(v[1])}
+
+
+def can_break(app_id, path, entry):
+    if SAFE_CATEGORIES & split_list(entry.get("Categories", "")):
+        return False
+    return not (LOCAL / app_id).exists() and not path.is_relative_to(LOCAL)
+
+
+def make_override(app_id, path):
+    lines = ["[Desktop Entry]"]
+    for key, value in main_section(read_lines(path)):
+        if key in {"Exec", "TryExec", "DBusActivatable", "Actions", "Terminal"}:
+            continue
+        lines.append(f"{key}={value}")
+    lines += [f'Exec="{SELF}" error "{app_id}"', "Terminal=false", MARK]
+    return "\n".join(lines) + "\n"
+
+
+def refresh():
+    for command in (["update-desktop-database", str(LOCAL)], ["kbuildsycoca6"], ["kbuildsycoca5"]):
+        if shutil.which(command[0]):
+            subprocess.run(command, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+
+
+def remove_overrides():
+    removed = 0
+    if LOCAL.is_dir():
+        for path in LOCAL.glob("*.desktop"):
+            if is_ours(path):
+                path.unlink()
+                removed += 1
+    return removed
+
+
+def apply():
+    remove_overrides()
+    apps = find_apps()
+    candidates = [k for k, v in apps.items() if can_break(k, *v)]
+    target = (len(apps) * PERCENT + 50) // 100
+    chosen = random.sample(candidates, min(target, len(candidates)))
+    LOCAL.mkdir(parents=True, exist_ok=True)
+    for app_id in chosen:
+        (LOCAL / app_id).write_text(make_override(app_id, apps[app_id][0]), encoding="utf-8")
+    refresh()
+    print(f"Всего приложений: {len(apps)}, сломано: {len(chosen)}")
+
+
+def run(command):
+    return subprocess.run(command, stderr=subprocess.DEVNULL).returncode
+
+
+def show_error(app_id):
+    path = LOCAL / Path(app_id).name
+    entry = dict(main_section(read_lines(path))) if path.is_file() else {}
+    name = entry.get("Name[ru]") or entry.get("Name") or "Программа"
+    title = f"{name}: {random.choice(TITLES)}"
+    text = random.choice(ERRORS)
+    if shutil.which("kdialog"):
+        base = ["kdialog", "--title", title]
+        scene = random.choice(["error", "error", "question", "chain"])
+        if scene == "question":
+            question, answer = random.choice(QUESTIONS)
+            run(base + ["--yesno", question])
+            run(base + ["--error", answer])
+        elif scene == "chain":
+            for part in random.sample(ERRORS, 3):
+                run(base + ["--sorry", part])
+        else:
+            run(base + ["--error", text])
+        return
+    for command in (
+        ["zenity", "--error", "--no-markup", f"--title={title}", f"--text={text}"],
+        ["notify-send", "-u", "critical", title, text],
+        ["xmessage", "-center", f"{title}: {text}"],
+    ):
+        if shutil.which(command[0]):
+            run(command)
+            return
+
+
+def write_autostart(extra):
+    AUTOSTART.parent.mkdir(parents=True, exist_ok=True)
+    AUTOSTART.write_text(
+        "[Desktop Entry]\nType=Application\nName=GSBTZ Prank\n"
+        f'Exec="{SELF}"\nNoDisplay=true\n{extra}',
+        encoding="utf-8",
+    )
+
+
+def install():
+    if SOURCE != SELF.resolve():
+        SELF.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(SOURCE, SELF)
+    SELF.chmod(0o755)
+    write_autostart("")
+    apply()
+
+
+def uninstall():
+    count = remove_overrides()
+    refresh()
+    if SYSTEM_AUTOSTART.exists():
+        write_autostart("Hidden=true\n")
+    else:
+        AUTOSTART.unlink(missing_ok=True)
+    SELF.unlink(missing_ok=True)
+    print(f"Удалено, починено: {count}")
+
+
+def status():
+    if LOCAL.is_dir():
+        for path in sorted(LOCAL.glob("*.desktop")):
+            if is_ours(path):
+                print(path.name)
+
+
+def main():
+    action = sys.argv[1] if len(sys.argv) > 1 else "install"
+    if action == "install":
+        install()
+    elif action == "uninstall":
+        uninstall()
+    elif action == "apply":
+        apply()
+    elif action == "restore":
+        count = remove_overrides()
+        refresh()
+        print(f"Починено: {count}")
+    elif action == "status":
+        status()
+    elif action == "error" and len(sys.argv) > 2:
+        show_error(sys.argv[2])
+    else:
+        print("Использование: gsbtz-prank [install|uninstall|apply|restore|status]")
+
+
+if __name__ == "__main__":
+    main()

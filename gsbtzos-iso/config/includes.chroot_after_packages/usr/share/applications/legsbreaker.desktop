@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=LegsBreaker
+GenericName=Web Browser
+Comment=Персональный браузер в стиле интернета 1998–2006
+Exec=legsbreaker %U
+TryExec=legsbreaker
+Icon=legsbreaker
+Terminal=false
+MimeType=text/html;text/xml;application/xhtml+xml;application/xml;application/rss+xml;application/rdf+xml;image/gif;image/jpeg;image/png;x-scheme-handler/http;x-scheme-handler/https;x-scheme-handler/ftp;
+StartupNotify=true
+Categories=Network;WebBrowser;

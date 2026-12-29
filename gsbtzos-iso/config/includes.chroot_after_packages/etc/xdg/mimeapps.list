@@ -1,0 +1,21 @@
+[Default Applications]
+text/html=legsbreaker.desktop
+application/xhtml+xml=legsbreaker.desktop
+application/xml=legsbreaker.desktop
+text/xml=legsbreaker.desktop
+application/rss+xml=legsbreaker.desktop
+application/rdf+xml=legsbreaker.desktop
+x-scheme-handler/http=legsbreaker.desktop
+x-scheme-handler/https=legsbreaker.desktop
+x-scheme-handler/ftp=legsbreaker.desktop
+
+[Added Associations]
+text/html=legsbreaker.desktop;
+application/xhtml+xml=legsbreaker.desktop;
+application/xml=legsbreaker.desktop;
+text/xml=legsbreaker.desktop;
+application/rss+xml=legsbreaker.desktop;
+application/rdf+xml=legsbreaker.desktop;
+x-scheme-handler/http=legsbreaker.desktop;
+x-scheme-handler/https=legsbreaker.desktop;
+x-scheme-handler/ftp=legsbreaker.desktop;

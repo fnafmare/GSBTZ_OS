@@ -5,6 +5,59 @@
 `gsbtzos-builder:local` и монтирует новый каталог в `/build`.
 Старый путь `/home/fnafmare/gsbtzos-os` удалён.
 
+## Обновление: LegsBreaker, удаление Firefox и GSBTZ Prank (29.12.2026)
+
+### Браузер LegsBreaker
+- `LegsBreaker 158.0.8127.88` распакован из AppImage в `/usr/lib/legsbreaker/`
+  (Chromium 158, локали, ресурсы, Qt5/Qt6-шимы), установлены
+  `/usr/bin/legsbreaker`, `/usr/share/applications/legsbreaker.desktop`,
+  иконки hicolor 16–256 px и `/usr/share/doc/legsbreaker/`.
+- Добавлен `scripts/25-install-legsbreaker.sh` для распаковки AppImage в
+  include-дерево; сам бинарный payload `/usr/lib/legsbreaker/` в git не
+  хранится (исключён в `.gitignore`).
+- Браузер назначен браузером по умолчанию: `/etc/xdg/mimeapps.list`
+  (`text/html`, `x-scheme-handler/http`, `https`, `ftp` и др.),
+  `BrowserApplication=legsbreaker.desktop` в `/etc/xdg/kdeglobals` и
+  `/etc/skel/.config/kdeglobals`, иконка ярлыка `gsbtz.site` заменена на
+  `legsbreaker`, лаунчер и task manager в Plasma используют
+  `legsbreaker.desktop`.
+- Хук `0700-browser-and-prank.hook.chroot` переключает альтернативы
+  `x-www-browser` и `gnome-www-browser` на `/usr/bin/legsbreaker`.
+- Встроенная стартовая страница и редирект LegsBreaker ведут на
+  `https://gsbtz.site`.
+
+### Удаление Firefox ESR
+- `firefox-esr` удалён из `gsbtzos.list.chroot`; в
+  `/etc/apt/preferences.d/99-gsbtzos-no-firefox` добавлен pin с приоритетом
+  `-1` для `firefox-esr` и `firefox`, чтобы apt не ставил их снова.
+- Хук `0700` удаляет `firefox-esr`, если его подтянул Recommends
+  `webext-plasma-browser-integration`, и чистит остатки `/etc/firefox-esr`,
+  `/usr/lib/firefox-esr`, `/usr/share/firefox-esr` и desktop-файлы.
+- В итоговом образе пакет `firefox-esr` и файлы Firefox отсутствуют.
+
+### GSBTZ Prank
+- Скрипт `gsbtz-prank` из `Downloads/gsbtz-prank/prank.py` установлен в
+  `/usr/local/bin/gsbtz-prank` (30% приложений, маркер `X-GSBTZ-Prank=true`,
+  `TerminalEmulator` исключён).
+- Добавлен системный автозапуск `/etc/xdg/autostart/gsbtz-prank.desktop`
+  (`Exec=/usr/local/bin/gsbtz-prank`, `NoDisplay=true`). При первом входе
+  скрипт копирует себя в `~/.local/bin/gsbtz-prank`, создаёт пользовательский
+  автозапуск и раскладывает сломанные `.desktop`-override в
+  `~/.local/share/applications`.
+
+### ISO и проверка
+- `out/gsbtzos-latest.iso` — 3 204 448 256 байт (2.98 ГиБ), гибридный ISO
+  (BIOS `/isolinux/isolinux.bin` + UEFI `/boot/grub/efi.img`), метка тома
+  `GSBTZOS`.
+- MD5: `7ebf8b6ba91d5a75bfa2f7a85bf62397`
+- SHA256: `3dec7512e428d4d617aaac39d39d6d36d31cda58ec1c77c6cdcfdf28372d2fe6`
+- `scripts/verify.sh`: **VERIFY OK** (включая проверки LegsBreaker, браузера по
+  умолчанию, удаления Firefox и автозапуска GSBTZ Prank); `logs/build.exit`: `0`.
+- В chroot проверено: `xdg-mime`/`xdg-settings`/`gio mime` возвращают
+  `legsbreaker.desktop`, `x-www-browser` указывает на `/usr/bin/legsbreaker`,
+  `legsbreaker --version` печатает `LegsBreaker 158.0.8127.88`, а
+  `gsbtz-prank install` ломает 15 из 49 приложений, не трогая Konsole.
+
 ## Финальная сборка GSBTZ OS 1.0 (26.12.2026)
 
 ### Тема и оформление

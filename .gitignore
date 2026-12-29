@@ -10,6 +10,9 @@
 /gsbtzos-iso/.lock
 /gsbtzos-iso/live-image-*
 
+# Бинарный payload LegsBreaker (распаковывается scripts/25-install-legsbreaker.sh)
+/gsbtzos-iso/config/includes.chroot_after_packages/usr/lib/legsbreaker/
+
 # Результаты сборки и временные файлы
 /out/
 /logs/

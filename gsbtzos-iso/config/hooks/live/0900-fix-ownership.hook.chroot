@@ -1,6 +1,8 @@
 #!/bin/bash
-chown -R root:root /etc/skel /etc/calamares /etc/xdg /etc/firefox-esr \
-  /etc/sddm.conf.d /etc/plymouth /var/lib/swcatalog 2>/dev/null || true
+chown -R root:root /etc/skel /etc/calamares /etc/xdg \
+  /etc/sddm.conf.d /etc/plymouth /var/lib/swcatalog \
+  /etc/apt/preferences.d /usr/local/bin /usr/lib/legsbreaker \
+  /usr/share/applications /usr/share/doc/legsbreaker 2>/dev/null || true
 for d in icons wallpapers sounds color-schemes plasma aurorae sddm calamares \
          pixmaps plymouth desktop-base; do
   if [ -d "/usr/share/$d" ]; then

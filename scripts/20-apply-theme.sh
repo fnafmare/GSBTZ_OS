@@ -1,5 +1,5 @@
 #!/bin/bash
-# Apply the user's KDE theme, logo, wallpaper, Pictures/Music and Firefox defaults
+# Apply the user's KDE theme, logo, wallpaper, Pictures/Music and browser defaults
 # to the gsbtzos live-build includes tree.
 set -euo pipefail
 
@@ -385,7 +385,7 @@ for panel in d.get('panels', []):
                 'applications:org.kde.plasma-systemmonitor.desktop,'
                 'applications:systemsettings.desktop,'
                 'applications:org.kde.dolphin.desktop,'
-                'applications:firefox-esr.desktop'
+                'applications:legsbreaker.desktop'
             )
         elif plugin == 'luisbocanegra.panel.colorizer':
             grp = cfg.get('/General')
@@ -520,10 +520,11 @@ EOF
 # ---------------------------------------------------------------------------
 log "Writing system-wide KDE defaults"
 install -d "$INC/etc/xdg" "$INC/etc/sddm.conf.d" "$INC/etc/plymouth" \
-           "$INC/etc/firefox-esr" "$INC/etc/skel/Desktop"
+           "$INC/etc/skel/Desktop"
 
 cat > "$INC/etc/xdg/kdeglobals" <<'EOF'
 [General]
+BrowserApplication=legsbreaker.desktop
 ColorScheme=GSBTZ_OS11
 
 [Icons]
@@ -654,19 +655,32 @@ PY
 fi
 
 # ---------------------------------------------------------------------------
-# 8. Firefox ESR homepage
+# 8. Default browser (LegsBreaker)
 # ---------------------------------------------------------------------------
-log "Setting Firefox ESR homepage"
-if [ -f "$CHROOT/etc/firefox-esr/firefox-esr.js" ]; then
-  cp "$CHROOT/etc/firefox-esr/firefox-esr.js" "$INC/etc/firefox-esr/firefox-esr.js"
-else
-  : > "$INC/etc/firefox-esr/firefox-esr.js"
-fi
-cat >> "$INC/etc/firefox-esr/firefox-esr.js" <<'EOF'
+log "Configuring LegsBreaker as the default browser"
+rm -rf "$INC/etc/firefox-esr"
+cat > "$INC/etc/xdg/mimeapps.list" <<'EOF'
+[Default Applications]
+text/html=legsbreaker.desktop
+application/xhtml+xml=legsbreaker.desktop
+application/xml=legsbreaker.desktop
+text/xml=legsbreaker.desktop
+application/rss+xml=legsbreaker.desktop
+application/rdf+xml=legsbreaker.desktop
+x-scheme-handler/http=legsbreaker.desktop
+x-scheme-handler/https=legsbreaker.desktop
+x-scheme-handler/ftp=legsbreaker.desktop
 
-// gsbtzos 1.0 defaults
-pref("browser.startup.homepage", "https://gsbtz.site");
-pref("browser.startup.page", 1);
+[Added Associations]
+text/html=legsbreaker.desktop;
+application/xhtml+xml=legsbreaker.desktop;
+application/xml=legsbreaker.desktop;
+text/xml=legsbreaker.desktop;
+application/rss+xml=legsbreaker.desktop;
+application/rdf+xml=legsbreaker.desktop;
+x-scheme-handler/http=legsbreaker.desktop;
+x-scheme-handler/https=legsbreaker.desktop;
+x-scheme-handler/ftp=legsbreaker.desktop;
 EOF
 
 # ---------------------------------------------------------------------------
@@ -684,7 +698,7 @@ cat > "$INC/etc/skel/Desktop/gsbtz.site.desktop" <<'EOF'
 Type=Link
 Name=gsbtz.site
 URL=https://gsbtz.site
-Icon=firefox-esr
+Icon=legsbreaker
 EOF
 chmod 755 "$INC/etc/skel/Desktop/gsbtz.site.desktop"
 
@@ -733,8 +747,10 @@ chmod 755 "$ROOT/gsbtzos-iso/config/hooks/live/0800-remove-default-themes.hook.c
 
 cat > "$ROOT/gsbtzos-iso/config/hooks/live/0900-fix-ownership.hook.chroot" <<'EOF'
 #!/bin/bash
-chown -R root:root /etc/skel /etc/calamares /etc/xdg /etc/firefox-esr \
-  /etc/sddm.conf.d /etc/plymouth /var/lib/swcatalog 2>/dev/null || true
+chown -R root:root /etc/skel /etc/calamares /etc/xdg \
+  /etc/sddm.conf.d /etc/plymouth /var/lib/swcatalog \
+  /etc/apt/preferences.d /usr/local/bin /usr/lib/legsbreaker \
+  /usr/share/applications /usr/share/doc/legsbreaker 2>/dev/null || true
 for d in icons wallpapers sounds color-schemes plasma aurorae sddm calamares \
          pixmaps plymouth desktop-base; do
   if [ -d "/usr/share/$d" ]; then

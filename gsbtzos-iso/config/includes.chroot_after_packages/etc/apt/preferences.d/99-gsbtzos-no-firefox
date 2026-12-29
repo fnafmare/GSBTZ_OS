@@ -1,0 +1,10 @@
+# GSBTZ OS uses LegsBreaker as its default (and only) browser.
+# webext-plasma-browser-integration Recommends firefox-esr; block it so
+# Firefox is never pulled back into the image.
+Package: firefox-esr
+Pin: release *
+Pin-Priority: -1
+
+Package: firefox
+Pin: release *
+Pin-Priority: -1

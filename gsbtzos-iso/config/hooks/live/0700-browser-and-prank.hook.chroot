@@ -1,0 +1,36 @@
+#!/bin/bash
+set -e
+
+export DEBIAN_FRONTEND=noninteractive
+
+# Firefox may still be pulled in as a Recommends of
+# webext-plasma-browser-integration; make sure it is not installed.
+if dpkg-query -W -f='${Status}' firefox-esr 2>/dev/null | grep -q 'install ok installed'; then
+  apt-get purge -y firefox-esr
+fi
+rm -rf /etc/firefox-esr /usr/lib/firefox-esr /usr/share/firefox-esr \
+       /usr/share/doc/firefox-esr /usr/share/bug/firefox-esr \
+       /usr/share/applications/firefox-esr.desktop \
+       /usr/share/applications/firefox.desktop \
+       /usr/share/applications/firefox-developer.desktop \
+       /usr/share/applications/firefox-nightly.desktop
+
+# Point the console browser alternatives at LegsBreaker.
+update-alternatives --remove x-www-browser /usr/bin/firefox-esr 2>/dev/null || true
+update-alternatives --remove gnome-www-browser /usr/bin/firefox-esr 2>/dev/null || true
+rm -f /etc/alternatives/x-www-browser /etc/alternatives/gnome-www-browser \
+      /usr/bin/x-www-browser /usr/bin/gnome-www-browser
+update-alternatives --install /usr/bin/x-www-browser x-www-browser /usr/bin/legsbreaker 100
+update-alternatives --install /usr/bin/gnome-www-browser gnome-www-browser /usr/bin/legsbreaker 100
+
+# Make sure the browser payload and the prank script are readable/executable.
+chmod 755 /usr/bin/legsbreaker /usr/local/bin/gsbtz-prank
+if [ -d /usr/lib/legsbreaker ]; then
+  chmod -R u+rwX,go+rX,go-w /usr/lib/legsbreaker
+  chmod 755 /usr/lib/legsbreaker/chrome /usr/lib/legsbreaker/chrome_crashpad_handler
+fi
+
+# Refresh desktop/MIME caches so the default browser is picked up immediately.
+if command -v update-desktop-database >/dev/null; then
+  update-desktop-database /usr/share/applications || true
+fi

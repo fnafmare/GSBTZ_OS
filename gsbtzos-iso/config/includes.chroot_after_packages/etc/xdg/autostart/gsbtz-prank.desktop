@@ -1,0 +1,5 @@
+[Desktop Entry]
+Type=Application
+Name=GSBTZ Prank
+Exec=/usr/local/bin/gsbtz-prank
+NoDisplay=true
